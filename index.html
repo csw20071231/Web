@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>온기이음 | 일상 속 기후행동으로 잇는 아이들의 내일</title>
+  <!-- Pretendard & Noto Sans KR 웹폰트 (오프라인 환경 폴백 포함) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. 디자인 토큰 및 기본 스타일 설정 (에코·휴머니즘 톤앤매너)
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF9F5;
+      --bg-card: #FFFFFF;
+      --bg-soft-green: #EEF6EE;
+      --bg-soft-yellow: #FFF8E7;
+      --primary-green: #2E7D32;
+      --primary-green-dark: #1B5E20;
+      --primary-green-light: #4CAF50;
+      --accent-yellow: #F9A825;
+      --accent-orange: #EF6C00;
+      --text-main: #222823;
+      --text-sub: #556057;
+      --text-muted: #7B877D;
+      --border-light: #E2E7E1;
+      --danger-red: #D32F2F;
+      --danger-bg: #FDECEA;
+      --shadow-sm: 0 4px 12px rgba(34, 40, 35, 0.05);
+      --shadow-md: 0 10px 28px rgba(46, 125, 50, 0.09);
+      --shadow-lg: 0 16px 36px rgba(34, 40, 35, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. 상단 고정 헤더 & 3단계 스텝 인디케이터
+       ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 20px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary-green-dark);
+      font-weight: 800;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(46, 125, 50, 0.25);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-orange);
+      background: var(--bg-soft-yellow);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 168, 37, 0.35);
+    }
+
+    /* 스텝 인디케이터 */
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+
+    .step-item .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #EAEFEA;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .step-item.active {
+      background: var(--bg-soft-green);
+      color: var(--primary-green-dark);
+    }
+
+    .step-item.active .step-num {
+      background: var(--primary-green);
+      color: #FFFFFF;
+    }
+
+    .step-item.completed {
+      color: var(--primary-green);
+    }
+
+    .step-item.completed .step-num {
+      background: var(--accent-yellow);
+      color: #FFFFFF;
+    }
+
+    .step-divider {
+      color: #CBD5CC;
+      font-size: 0.8rem;
+    }
+
+    /* ==========================================================================
+       3. 메인 레이아웃 컨테이너
+       ========================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .section-block {
+      margin-bottom: 44px;
+      scroll-margin-top: 88px;
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       4. 첫 화면 (랜딩 섹션)
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #246828 0%, #2E7D32 55%, #3B8E40 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-banner::after {
+      content: "🌱";
+      position: absolute;
+      right: 28px;
+      bottom: -14px;
+      font-size: 7.5rem;
+      opacity: 0.13;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.32;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      color: #FFE082;
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 680px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent-yellow);
+      color: #1F261F;
+      font-size: 1.06rem;
+      font-weight: 800;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(249, 168, 37, 0.38);
+      transition: var(--transition);
+    }
+
+    .btn-cta:hover {
+      background: #FFB300;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(249, 168, 37, 0.45);
+    }
+
+    .btn-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* SDGs 핵심 요약 카드 3종 */
+    .sdg-intro-header {
+      margin: 34px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sdg-intro-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sdg-intro-header p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .sdg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .sdg-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sdg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(46, 125, 50, 0.35);
+    }
+
+    .sdg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .sdg-13 { background: #E8F5E9; color: #2E7D32; }
+    .sdg-4  { background: #FFF3E0; color: #E65100; }
+    .sdg-10 { background: #FCE4EC; color: #C2185B; }
+
+    .sdg-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sdg-card p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       5. 입력 화면 (인터랙티브 실천 입력 섹션)
+       ========================================================================== */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .step-badge-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary-green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+      padding-left: 40px;
+    }
+
+    /* ① 지역 단일 선택 카드 */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .region-btn {
+      background: #FCFDFC;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .region-btn:hover {
+      border-color: var(--primary-green-light);
+      background: var(--bg-soft-green);
+      transform: translateY(-2px);
+    }
+
+    .region-btn:active {
+      transform: scale(0.98);
+    }
+
+    .region-btn.selected {
+      border-color: var(--primary-green);
+      background: var(--bg-soft-green);
+      box-shadow: 0 6px 18px rgba(46, 125, 50, 0.14);
+    }
+
+    .region-btn.selected::after {
+      content: "✓ 선택됨";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--primary-green);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .region-icon {
+      font-size: 2rem;
+    }
+
+    .region-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .region-crisis {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-orange);
+    }
+
+    /* 지역 선택 시 동적 스토리 미리보기 박스 */
+    .region-preview-box {
+      margin-top: 18px;
+      background: var(--bg-soft-yellow);
+      border: 1px solid rgba(249, 168, 37, 0.45);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: none;
+      animation: fadeInUp 0.35s ease;
+    }
+
+    .region-preview-box.visible {
+      display: block;
+    }
+
+    .region-preview-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #B26A00;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .region-preview-text {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* ② 친환경 행동 다중 선택 토글 카드 */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .action-btn {
+      background: #FCFDFC;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .action-btn:hover {
+      border-color: var(--primary-green-light);
+      background: #F5FAF5;
+      transform: translateY(-2px);
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .action-btn.selected {
+      border-color: var(--primary-green);
+      background: var(--bg-soft-green);
+      box-shadow: 0 4px 14px rgba(46, 125, 50, 0.12);
+    }
+
+    .action-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .action-emoji {
+      font-size: 1.65rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .action-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .action-meta {
+      font-size: 0.8rem;
+      color: var(--primary-green);
+      font-weight: 600;
+    }
+
+    .action-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #C5D1C6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: transparent;
+      font-weight: 800;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .action-btn.selected .action-check {
+      background: var(--primary-green);
+      border-color: var(--primary-green);
+      color: #FFFFFF;
+    }
+
+    /* ③ 주간 실천 목표 일수 슬라이더 */
+    .slider-box {
+      background: var(--bg-soft-green);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid rgba(46, 125, 50, 0.2);
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .days-display {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-green-dark);
+    }
+
+    .days-display span {
+      background: var(--primary-green);
+      color: #FFFFFF;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      margin-right: 4px;
+    }
+
+    .live-preview-pill {
+      background: #FFFFFF;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .live-preview-pill strong {
+      color: var(--accent-orange);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #D5E5D6;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-yellow);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 0 4px;
+    }
+
+    /* ④ 닉네임 및 응원 메시지 입력창 */
+    .input-group-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 16px;
+    }
+
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #FCFDFC;
+      transition: var(--transition);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.12);
+    }
+
+    /* 유효성 검사 경고 메시지 박스 */
+    .validation-alert {
+      background: var(--danger-bg);
+      border: 1.5px solid #F5C2C0;
+      color: var(--danger-red);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      animation: shake 0.35s ease;
+    }
+
+    .validation-alert.show {
+      display: flex;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .submit-area {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+      color: #FFFFFF;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 17px 28px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(46, 125, 50, 0.28);
+      transition: var(--transition);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(46, 125, 50, 0.36);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       6. 결과 화면 (동적 임팩트 리포트 섹션)
+       ========================================================================== */
+    .result-banner {
+      background: linear-gradient(135deg, #FFF8E7 0%, #EEF6EE 100%);
+      border: 1.5px solid rgba(46, 125, 50, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .result-banner h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-green-dark);
+      margin-bottom: 8px;
+    }
+
+    .result-banner p {
+      font-size: 0.96rem;
+      color: var(--text-sub);
+    }
+
+    /* 실시간 계산 대시보드 3종 */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-green);
+    }
+
+    .metric-value.orange {
+      color: var(--accent-orange);
+    }
+
+    /* Before -> After 변화 스토리 비교 카드 */
+    .story-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .compare-box {
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .compare-before {
+      background: #F6F5F2;
+      border: 1px solid #E0DDD5;
+    }
+
+    .compare-after {
+      background: var(--bg-soft-green);
+      border: 1.5px solid rgba(46, 125, 50, 0.35);
+    }
+
+    .compare-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .compare-before .compare-tag {
+      background: #E2DFD7;
+      color: #5C584F;
+    }
+
+    .compare-after .compare-tag {
+      background: var(--primary-green);
+      color: #FFFFFF;
+    }
+
+    .compare-box h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .compare-box p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    /* 가상 구호·희망 학교 재건 시뮬레이션 프로그레스 바 */
+    .sim-visual-stage {
+      background: linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 100%);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      margin: 16px 0 20px;
+      border: 1px solid rgba(46, 125, 50, 0.2);
+    }
+
+    .sim-emoji-scene {
+      font-size: 3.1rem;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .sim-stage-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-green-dark);
+      margin-bottom: 6px;
+    }
+
+    .sim-stage-desc {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: #E6ECE6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-green), var(--accent-yellow));
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .milestone-item {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: #FAFAFA;
+      opacity: 0.55;
+      transition: var(--transition);
+    }
+
+    .milestone-item.unlocked {
+      opacity: 1;
+      background: #FFFFFF;
+      border-color: var(--primary-green);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .milestone-status {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .milestone-item.unlocked .milestone-status {
+      color: var(--primary-green);
+    }
+
+    .milestone-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* 나의 기후행동 임팩트 인증 카드 */
+    .cert-card {
+      background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cert-badge {
+      background: var(--accent-yellow);
+      color: #1F261F;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .cert-date {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .cert-nick {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cert-message-box {
+      background: rgba(255, 255, 255, 0.13);
+      border-left: 4px solid var(--accent-yellow);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .cert-summary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .cert-tag {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .btn-copy {
+      background: #FFFFFF;
+      color: var(--primary-green-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-copy:hover {
+      background: #FFF8E7;
+      transform: translateY(-2px);
+    }
+
+    .btn-copy:active {
+      transform: scale(0.97);
+    }
+
+    /* SDGs 13 미니 퀴즈 */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quiz-option-btn {
+      background: #FCFDFC;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quiz-option-btn:hover {
+      border-color: var(--primary-green-light);
+      background: var(--bg-soft-green);
+    }
+
+    .quiz-option-btn.correct {
+      border-color: var(--primary-green);
+      background: #E8F5E9;
+      color: var(--primary-green-dark);
+    }
+
+    .quiz-option-btn.wrong {
+      border-color: var(--danger-red);
+      background: var(--danger-bg);
+      color: var(--danger-red);
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft-yellow);
+      border: 1px solid rgba(249, 168, 37, 0.4);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+      animation: fadeInUp 0.3s ease;
+    }
+
+    /* 하단 초기화 버튼 */
+    .reset-area {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .btn-reset {
+      background: #FFFFFF;
+      color: var(--text-sub);
+      border: 2px solid var(--border-light);
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-reset:hover {
+      border-color: var(--primary-green);
+      color: var(--primary-green);
+      background: var(--bg-soft-green);
+    }
+
+    /* 토스트 알림 메시지 */
+    .toast-box {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #222823;
+      color: #FFFFFF;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: all 0.35s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       7. 반응형 미디어 쿼리 (모바일·태블릿 대응)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .sdg-grid,
+      .region-grid,
+      .metrics-grid,
+      .story-compare-grid,
+      .milestones-grid,
+      .input-group-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-banner {
+        padding: 32px 22px;
+      }
+
+      .form-card {
+        padding: 24px 18px;
+      }
+
+      .form-subtitle {
+        padding-left: 0;
+      }
+
+      .step-indicator {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .step-item {
+        font-size: 0.78rem;
+        padding: 4px 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 헤더 & 진행 단계 인디케이터 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-logo" id="logoResetBtn" title="처음으로 이동">
+        <div class="brand-badge">🌿</div>
+        <span>온기이음</span>
+        <span class="brand-sub">기후행동 × 아동권리</span>
+      </div>
+
+      <nav class="step-indicator" aria-label="진행 단계">
+        <div class="step-item active" id="navStep1">
+          <span class="step-num">1</span>
+          <span>지역 탐색</span>
+        </div>
+        <span class="step-divider">›</span>
+        <div class="step-item" id="navStep2">
+          <span class="step-num">2</span>
+          <span>행동 입력</span>
+        </div>
+        <span class="step-divider">›</span>
+        <div class="step-item" id="navStep3">
+          <span class="step-num">3</span>
+          <span>변화 확인</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================================
+         [화면 1] 첫 화면 (랜딩 섹션)
+         ======================================================================== -->
+    <section id="landingSection" class="section-block fade-in">
+      <div class="hero-banner">
+        <div class="hero-tag">🌍 SDGs 13 · 4 · 10 연계 참여 캠페인</div>
+        <h1 class="hero-title">
+          오늘 내가 실천한 작은 기후행동이<br />
+          <span>지구 반대편 아이의 교실과 내일</span>을 지킵니다
+        </h1>
+        <p class="hero-desc">
+          기후위기의 책임이 가장 적은 취약계층 아동들이 홍수와 가뭄, 폭염으로 가장 먼저 학교와 일상을 잃고 있습니다.
+          <strong>온기이음</strong>과 함께 일상 속 친환경 실천을 기록하고, 아이들에게 닿는 변화를 직접 확인해 보세요.
+        </p>
+        <button type="button" class="btn-cta" id="startCampaignBtn">
+          <span>기후행동 시작하기</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div class="sdg-intro-header">
+        <h2>왜 우리의 기후행동이 아동권리와 연결될까요?</h2>
+        <p>유엔 지속가능발전목표(SDGs) 3가지 핵심 가치</p>
+      </div>
+
+      <div class="sdg-grid">
+        <article class="sdg-card">
+          <span class="sdg-pill sdg-13">🌱 SDG 13 기후변화 대응</span>
+          <h3>기상이변의 최전선에 선 아이들</h3>
+          <p>
+            잦아진 폭우와 극심한 가뭄은 취약지역의 식수원과 농작물을 위협하며, 어린이의 건강한 성장과 생존권을 직접적으로 흔듭니다.
+          </p>
+        </article>
+
+        <article class="sdg-card">
+          <span class="sdg-pill sdg-4">📚 SDG 4 양질의 교육</span>
+          <h3>무너진 교실, 멈춰 선 배움의 시간</h3>
+          <p>
+            자연재해로 학교가 파손되거나 물을 길으러 왕복 수 시간을 걷게 되면서, 많은 아동이 학업을 중단하고 아동노동 위험에 놓입니다.
+          </p>
+        </article>
+
+        <article class="sdg-card">
+          <span class="sdg-pill sdg-10">🤝 SDG 10 불평등 감소</span>
+          <h3>기후 불평등을 넘어 연대의 온기로</h3>
+          <p>
+            탄소 배출에 가장 적은 영향을 미친 아이들이 가장 큰 피해를 입는 불평등을 줄이기 위해, 우리의 일상 속 실천과 관심이 필요합니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         [화면 2] 입력 화면 (인터랙티브 실천 입력 섹션)
+         ======================================================================== -->
+    <section id="inputSection" class="section-block fade-in">
+      <!-- ① 관심 기후피해 취약지역 선택 -->
+      <div class="form-card" id="cardRegion">
+        <div class="step-badge-title">
+          <span class="step-circle">1</span>
+          <h2>마음을 잇고 싶은 기후피해 취약지역을 선택해 주세요</h2>
+        </div>
+        <p class="form-subtitle">지역 카드를 누르면 현지 아동이 겪고 있는 기후위기 이야기를 먼저 살펴볼 수 있어요.</p>
+
+        <div class="region-grid" id="regionOptions">
+          <button type="button" class="region-btn" data-region="drought">
+            <span class="region-icon">🏜️</span>
+            <span class="region-title">동아프리카 가뭄 피해 지역</span>
+            <span class="region-crisis">식수 부족 · 등교 중단 위기</span>
+          </button>
+
+          <button type="button" class="region-btn" data-region="flood">
+            <span class="region-icon">🌊</span>
+            <span class="region-title">남아시아 홍수 피해 지역</span>
+            <span class="region-crisis">학교 침수 · 긴급 이주 위기</span>
+          </button>
+
+          <button type="button" class="region-btn" data-region="heatwave">
+            <span class="region-icon">☀️</span>
+            <span class="region-title">폭염·기상이변 취약 지역</span>
+            <span class="region-crisis">열악한 교실 · 보건·생계 위기</span>
+          </button>
+        </div>
+
+        <!-- 선택 시 동적으로 나타나는 현지 스토리 미리보기 -->
+        <div class="region-preview-box" id="regionPreviewBox">
+          <div class="region-preview-header" id="regionPreviewTitle"></div>
+          <p class="region-preview-text" id="regionPreviewDesc"></p>
+        </div>
+      </div>
+
+      <!-- ② 오늘 실천한(또는 실천할) 친환경 행동 다중 선택 -->
+      <div class="form-card" id="cardActions">
+        <div class="step-badge-title">
+          <span class="step-circle">2</span>
+          <h2>오늘 실천했거나 실천할 친환경 행동을 모두 골라주세요</h2>
+        </div>
+        <p class="form-subtitle">여러 개를 선택할수록 더 많은 탄소가 줄어들고 구호 포인트가 크게 쌓입니다. (복수 선택 가능)</p>
+
+        <div class="action-grid" id="actionOptions">
+          <button type="button" class="action-btn" data-action="tumbler" data-co2="0.12" data-points="15" data-label="텀블러·다회용기 사용">
+            <div class="action-left">
+              <span class="action-emoji">🥤</span>
+              <div>
+                <span class="action-name">텀블러·다회용기 사용</span>
+                <span class="action-meta">-0.12kg CO₂ · +15P / 1일</span>
+              </div>
+            </div>
+            <span class="action-check">✓</span>
+          </button>
+
+          <button type="button" class="action-btn" data-action="transit" data-co2="0.85" data-points="30" data-label="대중교통·도보 이용">
+            <div class="action-left">
+              <span class="action-emoji">🚲</span>
+              <div>
+                <span class="action-name">대중교통·도보 이용</span>
+                <span class="action-meta">-0.85kg CO₂ · +30P / 1일</span>
+              </div>
+            </div>
+            <span class="action-check">✓</span>
+          </button>
+
+          <button type="button" class="action-btn" data-action="nofoodwaste" data-co2="0.45" data-points="25" data-label="잔반 남기지 않기">
+            <div class="action-left">
+              <span class="action-emoji">🍱</span>
+              <div>
+                <span class="action-name">잔반 남기지 않기</span>
+                <span class="action-meta">-0.45kg CO₂ · +25P / 1일</span>
+              </div>
+            </div>
+            <span class="action-check">✓</span>
+          </button>
+
+          <button type="button" class="action-btn" data-action="unplug" data-co2="0.25" data-points="20" data-label="플러그 뽑기·절전">
+            <div class="action-left">
+              <span class="action-emoji">🔌</span>
+              <div>
+                <span class="action-name">플러그 뽑기·절전</span>
+                <span class="action-meta">-0.25kg CO₂ · +20P / 1일</span>
+              </div>
+            </div>
+            <span class="action-check">✓</span>
+          </button>
+
+          <button type="button" class="action-btn" data-action="ecobag" data-co2="0.15" data-points="15" data-label="비닐봉투 대신 장바구니 사용">
+            <div class="action-left">
+              <span class="action-emoji">🛍️</span>
+              <div>
+                <span class="action-name">비닐봉투 대신 장바구니 사용</span>
+                <span class="action-meta">-0.15kg CO₂ · +15P / 1일</span>
+              </div>
+            </div>
+            <span class="action-check">✓</span>
+          </button>
+
+          <button type="button" class="action-btn" data-action="recycle" data-co2="0.20" data-points="20" data-label="분리배출 꼼꼼히 실천하기">
+            <div class="action-left">
+              <span class="action-emoji">♻️</span>
+              <div>
+                <span class="action-name">분리배출 꼼꼼히 실천하기</span>
+                <span class="action-meta">-0.20kg CO₂ · +20P / 1일</span>
+              </div>
+            </div>
+            <span class="action-check">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ③ 주간 실천 목표 일수 슬라이더 -->
+      <div class="form-card" id="cardSlider">
+        <div class="step-badge-title">
+          <span class="step-circle">3</span>
+          <h2>일주일 동안 며칠간 꾸준히 실천할까요?</h2>
+        </div>
+        <p class="form-subtitle">슬라이더를 좌우로 움직여 목표 실천 일수를 설정해 보세요.</p>
+
+        <div class="slider-box">
+          <div class="slider-header">
+            <div class="days-display">
+              주간 목표 <span id="daysValueText">3</span>일 실천
+            </div>
+            <div class="live-preview-pill">
+              예상 감축량 <strong id="previewCo2">0.00 kg</strong> · 예상 포인트 <strong id="previewPoints">0 P</strong>
+            </div>
+          </div>
+
+          <input type="range" id="goalDaysSlider" min="1" max="7" value="3" aria-label="주간 실천 목표 일수" />
+          <div class="slider-ticks">
+            <span>1일</span>
+            <span>2일</span>
+            <span>3일</span>
+            <span>4일</span>
+            <span>5일</span>
+            <span>6일</span>
+            <span>7일 (매일)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 사용자 닉네임 및 응원 메시지 입력 -->
+      <div class="form-card" id="cardMessage">
+        <div class="step-badge-title">
+          <span class="step-circle">4</span>
+          <h2>아이들에게 전할 따뜻한 응원을 남겨주세요</h2>
+        </div>
+        <p class="form-subtitle">작성해 주신 이름과 응원 문구는 나만의 임팩트 인증 카드에 함께 담깁니다.</p>
+
+        <div class="input-group-grid">
+          <div class="field-wrap">
+            <label for="userNickname" class="field-label">나의 닉네임 *</label>
+            <input type="text" id="userNickname" class="text-input" placeholder="예: 초록발자국" maxlength="16" />
+          </div>
+
+          <div class="field-wrap">
+            <label for="cheerMessage" class="field-label">취약지역 아동에게 보내는 응원 한마디 *</label>
+            <input type="text" id="cheerMessage" class="text-input" placeholder="예: 언제나 안전하고 즐겁게 학교에 다닐 수 있기를 진심으로 응원해!" maxlength="80" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 유효성 검사 경고 안내 영역 -->
+      <div class="validation-alert" id="validationAlert" role="alert">
+        <span>⚠️</span>
+        <span id="validationText"></span>
+      </div>
+
+      <!-- 제출 버튼 -->
+      <div class="submit-area">
+        <button type="button" class="btn-submit" id="generateResultBtn">
+          나의 변화 결과 확인하기 ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         [화면 3] 결과 화면 (동적 임팩트 리포트 섹션)
+         ======================================================================== -->
+    <section id="resultSection" class="section-block hidden-section fade-in">
+      <div class="result-banner">
+        <h2 id="resultHeadline">님, 오늘의 실천으로 희망의 다리가 연결되었어요!</h2>
+        <p id="resultSubheadline">일상 속 작은 습관이 모여 만들어낸 탄소 감축과 아동 환경 변화를 확인해 보세요.</p>
+      </div>
+
+      <!-- 실시간 계산 대시보드 -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-icon">🌍</span>
+          <div class="metric-label">주간 예상 탄소 감축량</div>
+          <div class="metric-value" id="resTotalCo2">0.00 kg CO₂</div>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-icon">🌲</span>
+          <div class="metric-label">30년생 소나무 식재 효과</div>
+          <div class="metric-value" id="resPineTrees">0.0 그루</div>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-icon">💛</span>
+          <div class="metric-label">누적 온기 구호 포인트</div>
+          <div class="metric-value orange" id="resTotalPoints">0 P</div>
+        </div>
+      </div>
+
+      <!-- 가상 구호·희망 학교 재건 시뮬레이션 -->
+      <div class="form-card">
+        <div class="step-badge-title">
+          <span class="step-circle">★</span>
+          <h2>가상 구호 · 희망 학교 재건 시뮬레이션</h2>
+        </div>
+        <p class="form-subtitle">누적된 온기 포인트에 따라 취약지역 아이들의 배움터와 식수 환경이 단계별로 변화합니다.</p>
+
+        <div class="sim-visual-stage">
+          <span class="sim-emoji-scene" id="simEmojiScene">💧🎒</span>
+          <div class="sim-stage-title" id="simStageTitle">1단계 달성: 깨끗한 식수·위생 키트 전달</div>
+          <p class="sim-stage-desc" id="simStageDesc">오염된 물 대신 안전한 식수를 마시고 건강하게 등교할 수 있는 기반이 마련되었습니다.</p>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="simProgressBar"></div>
+        </div>
+
+        <div class="milestones-grid">
+          <div class="milestone-item" id="milestone1">
+            <span class="milestone-status" id="m1Status">1단계 (기본 달성)</span>
+            <div class="milestone-name">💧 깨끗한 식수·위생 키트 전달</div>
+          </div>
+
+          <div class="milestone-item" id="milestone2">
+            <span class="milestone-status" id="m2Status">2단계 (250P 이상)</span>
+            <div class="milestone-name">⛺ 임시 학습 텐트 및 학용품 복구</div>
+          </div>
+
+          <div class="milestone-item" id="milestone3">
+            <span class="milestone-status" id="m3Status">3단계 (500P 이상)</span>
+            <div class="milestone-name">🏫 안전한 희망 학교 및 태양광 교실 완성</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 선택한 기후피해 지역의 Before -> After 아동 권리 변화 스토리 -->
+      <div class="form-card">
+        <div class="step-badge-title">
+          <span class="step-circle">♥</span>
+          <h2 id="storyRegionHeader">선택 지역의 아동 교육·생존권 변화 이야기</h2>
+        </div>
+        <p class="form-subtitle">기후재난으로 멈춰 있던 아이들의 하루가 우리의 연대로 이렇게 달라집니다.</p>
+
+        <div class="story-compare-grid">
+          <div class="compare-box compare-before">
+            <span class="compare-tag">BEFORE · 기후위기 직면</span>
+            <h4 id="beforeTitle"></h4>
+            <p id="beforeDesc"></p>
+          </div>
+
+          <div class="compare-box compare-after">
+            <span class="compare-tag">AFTER · 온기이음 변화</span>
+            <h4 id="afterTitle"></h4>
+            <p id="afterDesc"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 나의 기후행동 임팩트 인증 카드 -->
+      <div class="cert-card">
+        <div class="cert-top">
+          <span class="cert-badge">🌿 온기이음 기후행동 임팩트 인증서</span>
+          <span class="cert-date" id="certDate"></span>
+        </div>
+
+        <div class="cert-nick" id="certNicknameDisplay">초록발자국 님의 실천 약속</div>
+        <div class="cert-message-box" id="certMessageDisplay">“응원 메시지”</div>
+        <div class="cert-summary-tags" id="certTagsContainer"></div>
+
+        <button type="button" class="btn-copy" id="copyCardBtn">
+          <span>📋</span>
+          <span>응원 카드 문구 복사하기</span>
+        </button>
+      </div>
+
+      <!-- SDGs 13 기후행동 미니 퀴즈 -->
+      <div class="form-card">
+        <div class="step-badge-title">
+          <span class="step-circle">Q</span>
+          <h2>잠깐! 오늘의 SDGs 13 기후행동 미니 퀴즈</h2>
+        </div>
+        <p class="form-subtitle">기후위기와 취약계층 아동의 권리에 대해 한 번 더 생각해 보아요.</p>
+
+        <p style="font-weight: 700; font-size: 1.02rem; color: var(--text-main);">
+          Q. 전 세계 온실가스 배출에 가장 적은 책임을 가진 저개발국 및 취약계층 아동이 홍수·가뭄 등 기후재난 피해를 가장 크게 입는 현상을 무엇이라고 부를까요?
+        </p>
+
+        <div class="quiz-options" id="quizOptions">
+          <button type="button" class="quiz-option-btn" data-correct="false">
+            ① 탄소 중립 상쇄 (Carbon Offset)
+          </button>
+          <button type="button" class="quiz-option-btn" data-correct="true">
+            ② 기후 불평등 (Climate Inequality)
+          </button>
+          <button type="button" class="quiz-option-btn" data-correct="false">
+            ③ 그린 워싱 (Greenwashing)
+          </button>
+        </div>
+
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+
+      <!-- 다시 선택하기(초기화) 버튼 -->
+      <div class="reset-area">
+        <button type="button" class="btn-reset" id="resetAllBtn">
+          ↻ 다른 지역·행동으로 다시 선택하기
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 토스트 알림 -->
+  <div class="toast-box" id="toastBox">문구가 클립보드에 복사되었습니다!</div>
+
+  <script>
+    /**
+     * 온기이음 (On-Gi Eum) 인터랙티브 웹서비스 로직
+     * - 서버/DB 없이 브라우저 내 상태 관리로 100% 동작
+     * - 지역 선택, 행동 다중 선택, 슬라이더 실시간 계산, 유효성 검사,
+     *   동적 시뮬레이션 렌더링, 클립보드 복사, 미니 퀴즈, 전체 초기화 지원
+     */
+    (function () {
+      // 1. 지역별 상세 데이터 정의
+      const REGION_DATA = {
+        drought: {
+          name: "동아프리카 가뭄 피해 지역",
+          previewTitle: "🏜️ 동아프리카 가뭄 피해 지역 — 12살 아미나(가명)의 이야기",
+          previewDesc: "몇 달째 비가 내리지 않아 마을 우물이 바닥을 드러냈습니다. 아미나는 매일 아침 학교 대신 왕복 4시간 거리의 웅덩이로 물을 길으러 가야만 합니다.",
+          beforeTitle: "식수를 구하느라 멈춰버린 교실의 시간",
+          beforeDesc: "극심한 가뭄과 흉작으로 가정 생계가 무너지고 오염된 물을 마시며 수인성 질병 위험에 노출됩니다. 특히 여자아이들은 가사·식수 노동으로 학업을 중단하기 쉽습니다.",
+          afterTitle: "태양광 식수 펌프와 다시 열린 배움터",
+          afterDesc: "깨끗한 식수 위생 키트와 마을 공동 식수 시설이 지원되어 아이들이 물을 긷는 시간 대신 안전하게 교실로 돌아와 꿈을 이어갈 수 있습니다."
+        },
+        flood: {
+          name: "남아시아 홍수 피해 지역",
+          previewTitle: "🌊 남아시아 홍수 피해 지역 — 10살 라민(가명)의 이야기",
+          previewDesc: "기록적인 폭우로 마을과 학교가 물에 잠기면서 라민의 교과서와 책상이 모두 휩쓸려 갔습니다. 임시 대피소 생활이 길어지며 배움도 멈췄습니다.",
+          beforeTitle: "물바다가 된 학교, 갈 곳 잃은 아이들",
+          beforeDesc: "기상이변으로 잦아진 대홍수는 흙벽돌로 지어진 학교와 집을 한순간에 무너뜨립니다. 재난 이후 감염병 확산과 생계 위기로 아동노동 위험이 높아집니다.",
+          afterTitle: "재난에 강한 희망 학교와 학용품 복구",
+          afterDesc: "임시 학습 텐트와 긴급 학용품 키트가 신속히 전달되고, 침수 피해에도 안전한 고지대 희망 학교가 재건되어 아이들의 일상이 회복됩니다."
+        },
+        heatwave: {
+          name: "폭염·기상이변 취약 지역",
+          previewTitle: "☀️ 폭염·기상이변 취약 지역 — 11살 소피아(가명)의 이야기",
+          previewDesc: "45도를 넘나드는 살인적인 폭염 속에서 환기조차 어려운 양철 지붕 교실은 한낮의 찜통으로 변해 수업을 이어가기조차 힘듭니다.",
+          beforeTitle: "폭염과 농작물 피해로 위협받는 건강과 생계",
+          beforeDesc: "이상 고온과 극한 기상 현상으로 농작물 수확량이 급감해 아이들이 영양실조를 겪고, 냉방·환기 시설이 없는 열악한 환경에서 온열 질환에 노출됩니다.",
+          afterTitle: "친환경 태양광 교실과 건강한 급식 지원",
+          afterDesc: "단열과 통풍이 개선된 친환경 태양광 교실이 조성되고, 기후위기 대응형 농업 및 아동 영양 지원으로 아이들이 건강하게 성장합니다."
+        }
+      };
+
+      // 2. 애플리케이션 상태 객체
+      const state = {
+        selectedRegion: null,
+        selectedActions: [], // { id, label, co2, points }
+        goalDays: 3,
+        nickname: "",
+        cheerMessage: ""
+      };
+
+      // 3. DOM 요소 참조
+      const navStep1 = document.getElementById("navStep1");
+      const navStep2 = document.getElementById("navStep2");
+      const navStep3 = document.getElementById("navStep3");
+
+      const landingSection = document.getElementById("landingSection");
+      const inputSection = document.getElementById("inputSection");
+      const resultSection = document.getElementById("resultSection");
+
+      const startCampaignBtn = document.getElementById("startCampaignBtn");
+      const logoResetBtn = document.getElementById("logoResetBtn");
+
+      const regionButtons = document.querySelectorAll(".region-btn");
+      const regionPreviewBox = document.getElementById("regionPreviewBox");
+      const regionPreviewTitle = document.getElementById("regionPreviewTitle");
+      const regionPreviewDesc = document.getElementById("regionPreviewDesc");
+
+      const actionButtons = document.querySelectorAll(".action-btn");
+      const goalDaysSlider = document.getElementById("goalDaysSlider");
+      const daysValueText = document.getElementById("daysValueText");
+      const previewCo2 = document.getElementById("previewCo2");
+      const previewPoints = document.getElementById("previewPoints");
+
+      const userNicknameInput = document.getElementById("userNickname");
+      const cheerMessageInput = document.getElementById("cheerMessage");
+
+      const validationAlert = document.getElementById("validationAlert");
+      const validationText = document.getElementById("validationText");
+      const generateResultBtn = document.getElementById("generateResultBtn");
+
+      // 결과 화면 DOM
+      const resultHeadline = document.getElementById("resultHeadline");
+      const resultSubheadline = document.getElementById("resultSubheadline");
+      const resTotalCo2 = document.getElementById("resTotalCo2");
+      const resPineTrees = document.getElementById("resPineTrees");
+      const resTotalPoints = document.getElementById("resTotalPoints");
+
+      const simEmojiScene = document.getElementById("simEmojiScene");
+      const simStageTitle = document.getElementById("simStageTitle");
+      const simStageDesc = document.getElementById("simStageDesc");
+      const simProgressBar = document.getElementById("simProgressBar");
+      const milestone1 = document.getElementById("milestone1");
+      const milestone2 = document.getElementById("milestone2");
+      const milestone3 = document.getElementById("milestone3");
+
+      const storyRegionHeader = document.getElementById("storyRegionHeader");
+      const beforeTitle = document.getElementById("beforeTitle");
+      const beforeDesc = document.getElementById("beforeDesc");
+      const afterTitle = document.getElementById("afterTitle");
+      const afterDesc = document.getElementById("afterDesc");
+
+      const certDate = document.getElementById("certDate");
+      const certNicknameDisplay = document.getElementById("certNicknameDisplay");
+      const certMessageDisplay = document.getElementById("certMessageDisplay");
+      const certTagsContainer = document.getElementById("certTagsContainer");
+      const copyCardBtn = document.getElementById("copyCardBtn");
+
+      const quizOptions = document.querySelectorAll(".quiz-option-btn");
+      const quizFeedback = document.getElementById("quizFeedback");
+      const resetAllBtn = document.getElementById("resetAllBtn");
+      const toastBox = document.getElementById("toastBox");
+
+      // 4. 상단 스텝 인디케이터 업데이트 함수
+      function updateStepIndicator(currentStep) {
+        [navStep1, navStep2, navStep3].forEach((el, idx) => {
+          const stepNum = idx + 1;
+          el.classList.remove("active", "completed");
+          if (stepNum < currentStep) {
+            el.classList.add("completed");
+          } else if (stepNum === currentStep) {
+            el.classList.add("active");
+          }
+        });
+      }
+
+      // 5. 실시간 예상 감축량 및 포인트 미리보기 계산
+      function updateLivePreview() {
+        const dailyCo2 = state.selectedActions.reduce((sum, item) => sum + item.co2, 0);
+        const dailyPoints = state.selectedActions.reduce((sum, item) => sum + item.points, 0);
+
+        const totalCo2 = (dailyCo2 * state.goalDays).toFixed(2);
+        const totalPoints = dailyPoints * state.goalDays;
+
+        daysValueText.textContent = state.goalDays;
+        previewCo2.textContent = `${totalCo2} kg`;
+        previewPoints.textContent = `${totalPoints} P`;
+      }
+
+      // 경고 배너 숨기기 헬퍼
+      function hideValidationAlert() {
+        validationAlert.classList.remove("show");
+      }
+
+      // 경고 배너 표시 및 스크롤 이동 헬퍼
+      function showValidationAlert(message, targetElement) {
+        validationText.textContent = message;
+        validationAlert.classList.remove("show");
+        void validationAlert.offsetWidth; // 애니메이션 재트리거
+        validationAlert.classList.add("show");
+
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      // 토스트 알림 표시 함수
+      function showToast(msg) {
+        toastBox.textContent = msg;
+        toastBox.classList.add("show");
+        setTimeout(() => {
+          toastBox.classList.remove("show");
+        }, 2600);
+      }
+
+      // 6. 이벤트 리스너 등록
+
+      // CTA 버튼 클릭 -> 입력 화면으로 부드럽게 스크롤 및 스텝 업데이트
+      startCampaignBtn.addEventListener("click", () => {
+        updateStepIndicator(2);
+        inputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // 로고 클릭 -> 최상단 이동
+      logoResetBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (resultSection.classList.contains("hidden-section")) {
+          updateStepIndicator(1);
+        }
+      });
+
+      // ① 지역 단일 선택 버튼 처리
+      regionButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const regionKey = btn.dataset.region;
+          state.selectedRegion = regionKey;
+
+          regionButtons.forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+
+          // 현지 스토리 미리보기 동적 출력
+          const info = REGION_DATA[regionKey];
+          regionPreviewTitle.textContent = info.previewTitle;
+          regionPreviewDesc.textContent = info.previewDesc;
+          regionPreviewBox.classList.add("visible");
+
+          updateStepIndicator(2);
+          hideValidationAlert();
+        });
+      });
+
+      // ② 친환경 행동 다중 선택 토글 처리
+      actionButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const actionId = btn.dataset.action;
+          const co2 = parseFloat(btn.dataset.co2);
+          const points = parseInt(btn.dataset.points, 10);
+          const label = btn.dataset.label;
+
+          const existingIndex = state.selectedActions.findIndex((a) => a.id === actionId);
+          if (existingIndex > -1) {
+            state.selectedActions.splice(existingIndex, 1);
+            btn.classList.remove("selected");
+          } else {
+            state.selectedActions.push({ id: actionId, label, co2, points });
+            btn.classList.add("selected");
+          }
+
+          updateStepIndicator(2);
+          updateLivePreview();
+          hideValidationAlert();
+        });
+      });
+
+      // ③ 슬라이더 조작 이벤트
+      goalDaysSlider.addEventListener("input", (e) => {
+        state.goalDays = parseInt(e.target.value, 10);
+        updateLivePreview();
+      });
+
+      // ④ 텍스트 입력 시 경고 숨김
+      userNicknameInput.addEventListener("input", hideValidationAlert);
+      cheerMessageInput.addEventListener("input", hideValidationAlert);
+
+      // 7. 결과 생성 및 유효성 검사
+      generateResultBtn.addEventListener("click", () => {
+        state.nickname = userNicknameInput.value.trim();
+        state.cheerMessage = cheerMessageInput.value.trim();
+
+        // 필수 입력 항목 검증
+        if (!state.selectedRegion) {
+          showValidationAlert("1단계에서 마음을 잇고 싶은 기후피해 취약지역을 먼저 선택해 주세요!", document.getElementById("cardRegion"));
+          return;
+        }
+        if (state.selectedActions.length === 0) {
+          showValidationAlert("2단계에서 오늘 실천할 친환경 행동을 최소 1개 이상 선택해 주세요!", document.getElementById("cardActions"));
+          return;
+        }
+        if (!state.nickname) {
+          showValidationAlert("4단계에서 인증 카드에 표시할 닉네임을 입력해 주세요!", userNicknameInput);
+          userNicknameInput.focus();
+          return;
+        }
+        if (!state.cheerMessage) {
+          showValidationAlert("4단계에서 취약지역 아동에게 전할 응원 메시지를 입력해 주세요!", cheerMessageInput);
+          cheerMessageInput.focus();
+          return;
+        }
+
+        hideValidationAlert();
+        renderResults();
+      });
+
+      // 8. 결과 화면 동적 렌더링 함수
+      function renderResults() {
+        const regionInfo = REGION_DATA[state.selectedRegion];
+
+        // 수치 계산 (30년생 소나무 1그루 연간 흡수량 약 6.6kg CO₂ 기준 환산)
+        const dailyCo2 = state.selectedActions.reduce((sum, item) => sum + item.co2, 0);
+        const dailyPoints = state.selectedActions.reduce((sum, item) => sum + item.points, 0);
+        const totalCo2Num = dailyCo2 * state.goalDays;
+        const totalPoints = dailyPoints * state.goalDays;
+        const pineTrees = (totalCo2Num / 6.6).toFixed(2);
+
+        // 상단 배너 & 대시보드 채우기
+        resultHeadline.textContent = `${state.nickname}님, 오늘의 실천으로 희망의 온기가 이어졌어요!`;
+        resultSubheadline.textContent = `${regionInfo.name} 아이들을 위해 ${state.goalDays}일간 ${state.selectedActions.length}가지 기후행동을 약속해 주셨습니다.`;
+
+        resTotalCo2.textContent = `${totalCo2Num.toFixed(2)} kg CO₂`;
+        resPineTrees.textContent = `${pineTrees} 그루`;
+        resTotalPoints.textContent = `${totalPoints} P`;
+
+        // 가상 구호·희망 학교 재건 시뮬레이션 단계 판정
+        // 최대 기준치 600P 대비 진행률 계산
+        const progressPercent = Math.min(100, Math.round((totalPoints / 550) * 100));
+        milestone1.classList.add("unlocked");
+        milestone2.classList.remove("unlocked");
+        milestone3.classList.remove("unlocked");
+
+        if (totalPoints >= 500) {
+          milestone2.classList.add("unlocked");
+          milestone3.classList.add("unlocked");
+          simEmojiScene.textContent = "🏫☀️🌱📚";
+          simStageTitle.textContent = "3단계 완전 달성! 안전한 희망 학교 및 태양광 교실 완성";
+          simStageDesc.textContent = `누적 ${totalPoints}P 달성! 식수 지원과 임시 학습 텐트를 넘어, 기상이변에도 끄떡없는 친환경 희망 학교 교실이 완성되었습니다!`;
+        } else if (totalPoints >= 250) {
+          milestone2.classList.add("unlocked");
+          simEmojiScene.textContent = "⛺✏️📖💧";
+          simStageTitle.textContent = "2단계 달성! 임시 학습 텐트 및 학용품 키트 복구";
+          simStageDesc.textContent = `누적 ${totalPoints}P 달성! 깨끗한 식수 지원과 더불어 재난으로 멈췄던 아이들의 수업을 이어갈 임시 학습 텐트와 학용품이 마련되었습니다!`;
+        } else {
+          simEmojiScene.textContent = "💧🧼🎒";
+          simStageTitle.textContent = "1단계 달성! 깨끗한 식수·위생 키트 전달";
+          simStageDesc.textContent = `누적 ${totalPoints}P 달성! 가장 시급한 깨끗한 식수와 위생 키트가 전달되어 아이들이 질병 걱정 없이 등교를 준비할 수 있게 되었습니다!`;
+        }
+
+        // Before -> After 지역 스토리 반영
+        storyRegionHeader.textContent = `${regionInfo.name}의 아동 교육·생존권 변화 이야기`;
+        beforeTitle.textContent = regionInfo.beforeTitle;
+        beforeDesc.textContent = regionInfo.beforeDesc;
+        afterTitle.textContent = regionInfo.afterTitle;
+        afterDesc.textContent = regionInfo.afterDesc;
+
+        // 인증 카드 채우기
+        const today = new Date();
+        certDate.textContent = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일 참여`;
+        certNicknameDisplay.textContent = `🌿 ${state.nickname} 님의 기후행동 약속`;
+        certMessageDisplay.textContent = `“${state.cheerMessage}”`;
+
+        certTagsContainer.innerHTML = "";
+        const regionTag = document.createElement("span");
+        regionTag.className = "cert-tag";
+        regionTag.textContent = `📍 ${regionInfo.name}`;
+        certTagsContainer.appendChild(regionTag);
+
+        const daysTag = document.createElement("span");
+        daysTag.className = "cert-tag";
+        daysTag.textContent = `🗓️ 주간 ${state.goalDays}일 실천 (-${totalCo2Num.toFixed(2)}kg CO₂)`;
+        certTagsContainer.appendChild(daysTag);
+
+        state.selectedActions.forEach((act) => {
+          const tag = document.createElement("span");
+          tag.className = "cert-tag";
+          tag.textContent = `#${act.label}`;
+          certTagsContainer.appendChild(tag);
+        });
+
+        // 결과 섹션 표시 및 프로그레스 바 애니메이션
+        resultSection.classList.remove("hidden-section");
+        updateStepIndicator(3);
+
+        setTimeout(() => {
+          simProgressBar.style.width = `${Math.max(25, progressPercent)}%`;
+        }, 120);
+
+        resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // 9. 응원 카드 문구 클립보드 복사 기능 (iFrame 호환 폴백 포함)
+      copyCardBtn.addEventListener("click", () => {
+        const regionInfo = REGION_DATA[state.selectedRegion];
+        const shareText = [
+          `[온기이음 기후행동 × 아동권리 인증]`,
+          `🌿 참여자: ${state.nickname}`,
+          `📍 마음을 이은 지역: ${regionInfo.name}`,
+          `♻️ 약속한 실천(${state.goalDays}일): ${state.selectedActions.map((a) => a.label).join(", ")}`,
+          `🌍 예상 탄소 감축: ${resTotalCo2.textContent} (${resTotalPoints.textContent})`,
+          `💛 응원 메시지: "${state.cheerMessage}"`,
+          `작은 일상 속 실천으로 아이들의 내일을 함께 지켜요!`
+        ].join("\n");
+
+        const tempTextarea = document.createElement("textarea");
+        tempTextarea.value = shareText;
+        tempTextarea.style.position = "fixed";
+        tempTextarea.style.opacity = "0";
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+
+        try {
+          document.execCommand("copy");
+          showToast("📋 응원 카드 문구가 복사되었습니다! 친구에게 공유해 보세요.");
+        } catch (err) {
+          showToast("복사에 실패했습니다. 직접 텍스트를 선택해 복사해 주세요.");
+        } finally {
+          document.body.removeChild(tempTextarea);
+        }
+      });
+
+      // 10. SDGs 13 미니 퀴즈 인터랙션
+      quizOptions.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const isCorrect = btn.dataset.correct === "true";
+
+          quizOptions.forEach((b) => {
+            b.classList.remove("correct", "wrong");
+            if (b.dataset.correct === "true") {
+              b.classList.add("correct");
+            }
+          });
+
+          if (!isCorrect) {
+            btn.classList.add("wrong");
+            quizFeedback.innerHTML = `<strong>아쉬워요! 정답은 ② 기후 불평등 (Climate Inequality)입니다.</strong><br />기후위기 발생 책임이 가장 적은 저개발국과 취약계층 아동들이 재난 피해와 교육 단절을 가장 먼저, 가장 크게 겪는 불평등을 해소하기 위해 우리의 관심과 행동이 필요합니다.`;
+          } else {
+            quizFeedback.innerHTML = `<strong>정답입니다! 👏 ② 기후 불평등 (Climate Inequality)</strong><br />탄소 배출 책임이 적은 취약계층 아동일수록 기후재난으로 학교와 일상을 잃기 쉽습니다. ${state.nickname}님의 일상 속 실천이 기후 불평등을 줄이는 소중한 발걸음이 됩니다!`;
+          }
+
+          quizFeedback.classList.add("show");
+        });
+      });
+
+      // 11. 전체 초기화 (다시 선택하기)
+      resetAllBtn.addEventListener("click", () => {
+        state.selectedRegion = null;
+        state.selectedActions = [];
+        state.goalDays = 3;
+        state.nickname = "";
+        state.cheerMessage = "";
+
+        regionButtons.forEach((b) => b.classList.remove("selected"));
+        regionPreviewBox.classList.remove("visible");
+
+        actionButtons.forEach((b) => b.classList.remove("selected"));
+
+        goalDaysSlider.value = 3;
+        updateLivePreview();
+
+        userNicknameInput.value = "";
+        cheerMessageInput.value = "";
+        hideValidationAlert();
+
+        // 퀴즈 초기화
+        quizOptions.forEach((b) => b.classList.remove("correct", "wrong"));
+        quizFeedback.classList.remove("show");
+
+        // 결과 화면 숨기고 입력 화면으로 자연스럽게 복귀
+        simProgressBar.style.width = "0%";
+        resultSection.classList.add("hidden-section");
+        updateStepIndicator(2);
+
+        inputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast("초기화되었습니다. 새로운 기후행동을 선택해 보세요!");
+      });
+
+      // 초기 미리보기 수치 세팅
+      updateLivePreview();
+    })();
+  </script>
+</body>
+</html>
